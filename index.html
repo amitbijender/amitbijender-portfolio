@@ -988,17 +988,17 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="border-t border-[var(--border)] pt-8 pb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-sm">
-      <div class="space-y-1">
+    <footer class="border-t border-[var(--border)] pt-8 pb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-sm">
+      <div class="space-y-1 min-w-0">
         <div class="text-base font-bold">Amit Bijender Sharma</div>
-        <div class="text-[var(--muted-foreground)]">Noida, India · Open to Full-Time Leadership (NCR / Pan-India / Remote / UAE / Singapore) &amp; Freelance Consulting</div>
+        <div class="text-[var(--muted-foreground)]">Noida, India · Full-Time Leadership (NCR / Pan-India / Remote / UAE / Singapore) &amp; Freelance</div>
       </div>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
-        <a href="mailto:amitbijender@gmail.com" class="text-[var(--link)] hover:underline">amitbijender@gmail.com</a>
-        <a href="tel:+918529192099" class="text-[var(--foreground)] hover:underline">+91 8529192099</a>
-        <a href="https://www.linkedin.com/in/amitbijender/" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">LinkedIn ↗</a>
-        <a href="https://www.upwork.com/freelancers/~01aed7c8eb313a0852?mp_source=share" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Upwork ↗</a>
-        <a href="https://github.com/amitbijender" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">GitHub ↗</a>
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-2 font-medium shrink-0">
+        <a href="mailto:amitbijender@gmail.com" class="text-[var(--link)] hover:underline whitespace-nowrap">amitbijender@gmail.com</a>
+        <a href="tel:+918529192099" class="text-[var(--foreground)] hover:underline whitespace-nowrap">+91 8529192099</a>
+        <a href="https://www.linkedin.com/in/amitbijender/" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline whitespace-nowrap">LinkedIn ↗</a>
+        <a href="https://www.upwork.com/freelancers/~01aed7c8eb313a0852?mp_source=share" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline whitespace-nowrap">Upwork ↗</a>
+        <a href="https://github.com/amitbijender" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline whitespace-nowrap">GitHub ↗</a>
       </div>
     </footer>
   </main>
@@ -1628,7 +1628,7 @@
               <span class="font-mono font-bold text-[var(--success)] text-sm shrink-0">${c.badge}</span>
             </div>
             <div class="text-xs font-mono text-[var(--muted-foreground)]">${c.meta}</div>
-            <div>
+            <div class="min-h-[92px]">
               <h3 class="text-[17px] font-bold leading-snug">${c.title}</h3>
               <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">${c.org}</p>
             </div>
@@ -1722,6 +1722,7 @@
       }
     });
 
+    let isCaseInView = false;
     function setCaseAuto(on) {
       isCaseAutoPlaying = on;
       caseToggleAutoBtn.setAttribute('aria-pressed', String(!on));
@@ -1732,9 +1733,19 @@
 
     function restartCaseTimer() {
       if (caseTimer) { clearInterval(caseTimer); caseTimer = null; }
-      if (isCaseAutoPlaying && !isCaseHoverPaused) {
+      if (isCaseAutoPlaying && !isCaseHoverPaused && isCaseInView) {
         caseTimer = setInterval(nextCase, 5000);
       }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const caseObs = new IntersectionObserver((entries) => {
+        isCaseInView = entries[0].isIntersecting;
+        restartCaseTimer();
+      }, { threshold: 0.25 });
+      caseObs.observe(caseCarousel);
+    } else {
+      isCaseInView = true;
     }
 
     caseNextBtn.addEventListener('click', () => { nextCase(); restartCaseTimer(); });
