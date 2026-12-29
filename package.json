@@ -1,0 +1,12 @@
+{
+  "name": "amit-bijender-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project & Program Manager, PMO Governance, and Freelance Delivery Consulting Portfolio",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

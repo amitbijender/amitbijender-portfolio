@@ -1,0 +1,8 @@
+node_modules/
+.env*
+.DS_Store
+.firebaserc
+*.html.bak
+amit_headshot_hd.jpg
+Amit_Bijender_PMO_Case_Studies.html
+Amit_Bijender_PMO_Case_Studies.pdf
