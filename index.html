@@ -196,6 +196,41 @@
       border-bottom-color: var(--primary) !important;
       font-weight: 600;
     }
+    main section[id] {
+      scroll-margin-top: 120px;
+    }
+    a:focus-visible, button:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    /* Case Studies Responsive Horizontal Carousel (1 / 2 / 3 visible) */
+    .case-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+    .case-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .case-slide {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+    @media (min-width: 768px) {
+      .case-slide {
+        flex: 0 0 calc((100% - 20px) / 2);
+      }
+    }
+    @media (min-width: 1024px) {
+      .case-slide {
+        flex: 0 0 calc((100% - 40px) / 3);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .case-track { transition: none; }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -216,7 +251,7 @@
 
         <div class="flex items-center gap-2 shrink-0">
           <div class="relative">
-            <button id="resumeMenuBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+            <button id="resumeMenuBtn" type="button" aria-expanded="false" aria-controls="resumeMenu" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
               <span>Resumes</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
             </button>
@@ -242,32 +277,32 @@
       </div>
 
       <!-- Workspace Navigation -->
-      <nav id="topNav" aria-label="Portfolio sections" class="flex items-center gap-4 sm:gap-6 pr-6 overflow-x-auto no-scrollbar text-xs sm:text-sm border-t border-[var(--border)]/70" style="-webkit-mask-image: linear-gradient(to right, black 92%, transparent 100%); mask-image: linear-gradient(to right, black 92%, transparent 100%);">
-        <a href="#charter" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Charter</a>
-        <a href="#mix" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Portfolio Mix</a>
-        <a href="#roadmap" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Experience</a>
-        <a href="#board" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Agile Board</a>
-        <a href="#cases" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Case Studies</a>
-        <a href="#ai-pm" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">AI in PM</a>
-        <a href="#raid" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">RAID Log</a>
-        <a href="#engage" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"><span class="sm:hidden">Freelance</span><span class="hidden sm:inline">Freelance &amp; Scope</span></a>
-        <a href="#credentials" class="py-2.5 whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Credentials</a>
+      <nav id="topNav" aria-label="Portfolio sections" class="flex items-center gap-3.5 sm:gap-6 pr-8 overflow-x-auto no-scrollbar snap-x text-xs sm:text-sm border-t border-[var(--border)]/70" style="-webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%); mask-image: linear-gradient(to right, black 90%, transparent 100%);">
+        <a href="#charter" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Charter</a>
+        <a href="#mix" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Portfolio Mix</a>
+        <a href="#roadmap" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Experience</a>
+        <a href="#board" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Agile Board</a>
+        <a href="#cases" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Case Studies</a>
+        <a href="#ai-pm" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">AI in PM</a>
+        <a href="#raid" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">RAID Log</a>
+        <a href="#engage" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"><span class="sm:hidden">Freelance</span><span class="hidden sm:inline">Freelance &amp; Scope</span></a>
+        <a href="#credentials" class="py-2.5 snap-start whitespace-nowrap border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Credentials</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 sm:space-y-22">
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14 sm:space-y-20">
 
     <!-- 1. HERO: EXECUTIVE PROJECT CHARTER -->
-    <section id="charter" class="space-y-8">
+    <section id="charter" class="space-y-7 sm:space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)] text-xs sm:text-[13px] text-[var(--muted-foreground)] font-mono">
         <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
           <span>CHARTER: <strong class="text-[var(--foreground)]">AB-PMO-2027</strong></span>
           <span>BASE: <strong class="text-[var(--foreground)]">NOIDA, INDIA</strong></span>
           <span>EXPERIENCE: <strong class="text-[var(--foreground)]">11+ YRS IT</strong></span>
         </div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--card)]">
-          <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[11px] sm:text-xs">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>
           <span class="text-[var(--foreground)] font-medium">Available Jan 15, 2027 · Immediate / Consulting</span>
         </div>
       </div>
@@ -275,12 +310,12 @@
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8 space-y-5">
           <!-- Mode Toggle -->
-          <div class="inline-flex flex-wrap p-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm max-w-full" role="tablist" aria-label="Engagement perspective">
-            <button id="modeHiring" type="button" role="tab" aria-selected="true" class="px-4 py-2 rounded-md font-medium transition-colors cursor-pointer pill-active">
+          <div class="inline-flex p-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm w-full sm:w-auto" role="tablist" aria-label="Engagement perspective">
+            <button id="modeHiring" type="button" role="tab" aria-selected="true" class="flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-md font-medium transition-colors cursor-pointer pill-active text-center">
               For Hiring Managers
             </button>
-            <button id="modeFreelance" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md font-medium text-[var(--muted-foreground)] transition-colors cursor-pointer">
-              For Freelance &amp; Consulting Clients
+            <button id="modeFreelance" type="button" role="tab" aria-selected="false" class="flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-md font-medium text-[var(--muted-foreground)] transition-colors cursor-pointer text-center">
+              <span class="sm:hidden">For Freelance Clients</span><span class="hidden sm:inline">For Freelance &amp; Consulting Clients</span>
             </button>
           </div>
 
@@ -511,7 +546,7 @@
                 <span class="text-[11px] font-mono font-semibold text-[var(--primary)]">STAGE 04 · 2022–PRESENT</span>
                 <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">NOW</span>
               </div>
-              <div class="text-sm font-bold text-[var(--foreground)] leading-snug">Project Manager &amp; Solution Lead</div>
+              <div class="text-sm font-bold text-[var(--foreground)] leading-snug">Project Manager</div>
               <div class="text-xs font-medium text-[var(--muted-foreground)]">Uniblok → Mobiloitte → Bharuwa</div>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-2 border-t border-[var(--border)]/80">0-to-1 team buildout, US &amp; global Agile delivery, ₹7 Cr+ / 100+ initiative PMO &amp; CMMI Level 3 readiness.</p>
@@ -597,19 +632,37 @@
       <div id="artifactPanel" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 fade-in"></div>
     </section>
 
-    <!-- 5. INTERACTIVE CASE STUDIES (STEPPER CARDS) -->
+    <!-- 5. INTERACTIVE CASE STUDIES CAROUSEL (3 VISIBLE ON DESKTOP, 1-AT-A-TIME AUTO-SCROLL) -->
     <section id="cases" class="space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-3">
         <div>
           <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">04 · Interactive Proof of Outcomes</div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-0.5">Delivery Case Studies (All 6 Organizations)</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-0.5">Delivery Case Studies <span class="text-[var(--muted-foreground)] font-normal text-lg sm:text-xl">(6 Orgs)</span></h2>
         </div>
-        <a href="https://drive.google.com/file/d/1sBmRgQ6XmQlBz5G0A6KeEW_GTkSVZbKn/view" target="_blank" rel="noopener" class="text-sm font-medium text-[var(--link)] hover:underline">
-          Open 1-Page Case Studies PDF ↗
-        </a>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://drive.google.com/file/d/1sBmRgQ6XmQlBz5G0A6KeEW_GTkSVZbKn/view" target="_blank" rel="noopener" class="text-sm font-medium text-[var(--link)] hover:underline">
+            1-Page PDF ↗
+          </a>
+          <div class="inline-flex items-center gap-1.5" role="group" aria-label="Case studies carousel controls">
+            <button id="casePrevBtn" type="button" aria-label="Previous case study" class="w-10 h-10 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] flex items-center justify-center text-base font-semibold cursor-pointer transition-colors">←</button>
+            <button id="caseToggleAutoBtn" type="button" aria-label="Pause auto-scroll" aria-pressed="false" class="h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] flex items-center gap-1.5 text-xs font-mono font-semibold cursor-pointer transition-colors">
+              <span id="caseToggleIcon" aria-hidden="true">❚❚</span>
+              <span id="caseCounter">01 / 06</span>
+            </button>
+            <button id="caseNextBtn" type="button" aria-label="Next case study" class="w-10 h-10 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] flex items-center justify-center text-base font-semibold cursor-pointer transition-colors">→</button>
+          </div>
+        </div>
       </div>
 
-      <div id="caseGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="caseCarousel" class="space-y-4" aria-roledescription="carousel" aria-label="Delivery case studies">
+        <div class="case-viewport" tabindex="0">
+          <div id="caseTrack" class="case-track"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div id="caseDots" class="flex items-center gap-2" role="tablist" aria-label="Select case study"></div>
+          <p class="text-xs text-[var(--muted-foreground)]"><span class="sm:hidden">Swipe left/right or tap dots · </span>Auto-scrolls gently (pauses on hover or tab click).</p>
+        </div>
+      </div>
     </section>
 
     <!-- 6. AI-ENABLED PM WORKFLOWS -->
@@ -782,7 +835,7 @@
     <!-- 9. CREDENTIALS, TOOLS & EDUCATION -->
     <section id="credentials" class="space-y-5">
       <div class="border-b border-[var(--border)] pb-3">
-        <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">08 · Certifications, Tools &amp; Education</div>
+        <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">08 · Verified Credentials &amp; Stack</div>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-0.5">Certifications, Tools &amp; Education</h2>
       </div>
 
@@ -945,19 +998,34 @@
         <a href="tel:+918529192099" class="text-[var(--foreground)] hover:underline">+91 8529192099</a>
         <a href="https://www.linkedin.com/in/amitbijender/" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">LinkedIn ↗</a>
         <a href="https://www.upwork.com/freelancers/~01aed7c8eb313a0852?mp_source=share" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Upwork ↗</a>
+        <a href="https://github.com/amitbijender" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">GitHub ↗</a>
       </div>
     </footer>
   </main>
 
+  <button id="backToTop" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-30 w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--card)]/95 backdrop-blur text-[var(--foreground)] shadow-md hover:border-[var(--primary)] flex items-center justify-center text-sm font-bold opacity-0 pointer-events-none transition-opacity cursor-pointer">
+    ↑
+  </button>
+
   <script>
-    // --- Resume Dropdown ---
+    // --- Resume Dropdown (Accessible) ---
     const resumeBtn = document.getElementById('resumeMenuBtn');
     const resumeMenu = document.getElementById('resumeMenu');
+    function setResumeMenu(open) {
+      resumeMenu.classList.toggle('hidden', !open);
+      resumeBtn.setAttribute('aria-expanded', String(open));
+    }
     resumeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      resumeMenu.classList.toggle('hidden');
+      setResumeMenu(resumeMenu.classList.contains('hidden'));
     });
-    document.addEventListener('click', () => resumeMenu.classList.add('hidden'));
+    document.addEventListener('click', () => setResumeMenu(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !resumeMenu.classList.contains('hidden')) {
+        setResumeMenu(false);
+        resumeBtn.focus();
+      }
+    });
 
     // --- Hero Dual Mode Toggle ---
     const modeHiring = document.getElementById('modeHiring');
@@ -1097,8 +1165,8 @@
         shortName: 'Bharuwa Solutions',
         period: 'Apr 2024 – Present',
         location: 'Noida, India',
-        role: 'Project Manager / Business & Solution Lead',
-        barLabel: 'PM / Solution Lead',
+        role: 'Project Manager',
+        barLabel: 'Project Manager',
         startYr: 2024.25, endYr: 2027.0,
         barBg: 'var(--primary)', barFg: 'var(--primary-foreground)',
         scope: '₹7 Cr+ portfolio budget · 100+ active, delivered, enhancement & pipeline initiatives · CMMI Level 3',
@@ -1119,7 +1187,7 @@
         shortName: 'Mobiloitte Tech',
         period: 'Oct 2023 – Jan 2024',
         location: 'Noida, India',
-        role: 'PM & Solution Architect (Short-Term Project Engagement)',
+        role: 'Project Manager & Solutions Architect (Short-Term Project Engagement)',
         startYr: 2023.75, endYr: 2024.08,
         barBg: 'var(--secondary)', barFg: 'var(--secondary-foreground)',
         scope: 'US & international Agile client delivery across multiple geographies and time zones',
@@ -1533,45 +1601,176 @@
       }
     ];
     const caseState = { 'bharuwa-case': 'Challenge', 'uniblok-case': 'Challenge', 'globtier-case': 'Challenge', 'innoterra-case': 'Challenge', 'mobiloitte-case': 'Challenge', 'caliber-case': 'Challenge' };
-    const caseGrid = document.getElementById('caseGrid');
+    const caseCarousel = document.getElementById('caseCarousel');
+    const caseTrack = document.getElementById('caseTrack');
+    const caseDots = document.getElementById('caseDots');
+    const casePrevBtn = document.getElementById('casePrevBtn');
+    const caseNextBtn = document.getElementById('caseNextBtn');
+    const caseToggleAutoBtn = document.getElementById('caseToggleAutoBtn');
+    const caseToggleIcon = document.getElementById('caseToggleIcon');
+    const caseCounter = document.getElementById('caseCounter');
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const totalCases = cases.length;
+    const cloneCount = 3; // matches max desktop visible cards
+    let caseIdx = 0;
+    let isCaseAutoPlaying = !prefersReduced;
+    let isCaseHoverPaused = false;
+    let caseTimer = null;
+    let isSnapping = false;
 
-    function renderCases() {
-      caseGrid.innerHTML = cases.map(c => {
-        const cur = caseState[c.id];
-        return `
-          <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                ${c.logoHtml}
-                <span class="font-mono font-bold text-[var(--success)] text-sm shrink-0">${c.badge}</span>
-              </div>
-              <div class="text-xs font-mono text-[var(--muted-foreground)]">${c.meta}</div>
-              <div>
-                <h3 class="text-lg font-bold leading-snug">${c.title}</h3>
-                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">${c.org}</p>
-              </div>
-              <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-medium">
-                ${['Challenge', 'Execution', 'Outcome'].map(step => `
-                  <button type="button" data-case="${c.id}" data-step="${step}" class="py-1.5 rounded-md cursor-pointer transition-colors ${cur === step ? 'pill-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${step}</button>
-                `).join('')}
-              </div>
-              <p class="text-sm sm:text-[15px] text-[var(--muted-foreground)] leading-relaxed min-h-[116px] fade-in">${c.steps[cur]}</p>
+    function buildCaseCardHtml(c, isClone) {
+      const cur = caseState[c.id];
+      return `
+        <article class="case-slide rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 flex flex-col justify-between space-y-4" ${isClone ? 'aria-hidden="true"' : ''}>
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              ${c.logoHtml}
+              <span class="font-mono font-bold text-[var(--success)] text-sm shrink-0">${c.badge}</span>
             </div>
-            <div class="pt-3 border-t border-[var(--border)] flex flex-wrap gap-1.5 text-xs font-mono">
-              ${c.tools.map(t => `<span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">${t}</span>`).join('')}
+            <div class="text-xs font-mono text-[var(--muted-foreground)]">${c.meta}</div>
+            <div>
+              <h3 class="text-[17px] font-bold leading-snug">${c.title}</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">${c.org}</p>
             </div>
-          </article>
-        `;
-      }).join('');
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-medium">
+              ${['Challenge', 'Execution', 'Outcome'].map(step => `
+                <button type="button" data-case="${c.id}" data-step="${step}" ${isClone ? 'tabindex="-1"' : ''} class="py-1.5 rounded-md cursor-pointer transition-colors ${cur === step ? 'pill-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${step}</button>
+              `).join('')}
+            </div>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed min-h-[112px]">${c.steps[cur]}</p>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] flex flex-wrap gap-1.5 text-xs font-mono">
+            ${c.tools.map(t => `<span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">${t}</span>`).join('')}
+          </div>
+        </article>
+      `;
+    }
 
-      caseGrid.querySelectorAll('[data-case]').forEach(btn => {
+    function renderCaseSlides() {
+      const extended = cases.map(c => buildCaseCardHtml(c, false))
+        .concat(cases.slice(0, cloneCount).map(c => buildCaseCardHtml(c, true)));
+      caseTrack.innerHTML = extended.join('');
+
+      caseTrack.querySelectorAll('[data-case]').forEach(btn => {
         btn.addEventListener('click', () => {
           caseState[btn.dataset.case] = btn.dataset.step;
-          renderCases();
+          setCaseAuto(false); // let user read calmly without auto-advancing
+          renderCaseSlides();
+          applyCaseOffset(false);
         });
       });
     }
-    renderCases();
+
+    function updateCaseIndicators() {
+      const displayIdx = ((caseIdx % totalCases) + totalCases) % totalCases;
+      caseCounter.textContent = `0${displayIdx + 1} / 0${totalCases}`;
+      caseDots.innerHTML = cases.map((c, i) => `
+        <button type="button" role="tab" aria-selected="${i === displayIdx}" aria-label="Show ${c.org.split('·')[0].trim()} case study" data-dot="${i}"
+          class="h-2.5 rounded-full transition-all cursor-pointer ${i === displayIdx ? 'w-7 bg-[var(--primary)]' : 'w-2.5 bg-[var(--border)] hover:bg-[var(--muted-foreground)]'}"></button>
+      `).join('');
+      caseDots.querySelectorAll('[data-dot]').forEach(dot => {
+        dot.addEventListener('click', () => {
+          caseIdx = Number(dot.dataset.dot);
+          applyCaseOffset(true);
+          restartCaseTimer();
+        });
+      });
+    }
+
+    function applyCaseOffset(animate) {
+      const firstSlide = caseTrack.querySelector('.case-slide');
+      if (!firstSlide) return;
+      const stepPx = firstSlide.getBoundingClientRect().width + 20; // 20px flex gap
+      caseTrack.style.transition = animate ? 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      caseTrack.style.transform = `translate3d(-${caseIdx * stepPx}px, 0, 0)`;
+      updateCaseIndicators();
+    }
+
+    function nextCase() {
+      if (isSnapping) return;
+      caseIdx += 1;
+      applyCaseOffset(true);
+      if (caseIdx >= totalCases) {
+        isSnapping = true;
+      }
+    }
+
+    function prevCase() {
+      if (isSnapping) return;
+      if (caseIdx <= 0) {
+        isSnapping = true;
+        caseIdx = totalCases;
+        applyCaseOffset(false);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            caseIdx = totalCases - 1;
+            applyCaseOffset(true);
+            isSnapping = false;
+          });
+        });
+      } else {
+        caseIdx -= 1;
+        applyCaseOffset(true);
+      }
+    }
+
+    caseTrack.addEventListener('transitionend', () => {
+      if (caseIdx >= totalCases) {
+        caseIdx = 0;
+        applyCaseOffset(false);
+        requestAnimationFrame(() => { isSnapping = false; });
+      }
+    });
+
+    function setCaseAuto(on) {
+      isCaseAutoPlaying = on;
+      caseToggleAutoBtn.setAttribute('aria-pressed', String(!on));
+      caseToggleAutoBtn.setAttribute('aria-label', on ? 'Pause auto-scroll' : 'Resume auto-scroll');
+      caseToggleIcon.textContent = on ? '❚❚' : '▶';
+      restartCaseTimer();
+    }
+
+    function restartCaseTimer() {
+      if (caseTimer) { clearInterval(caseTimer); caseTimer = null; }
+      if (isCaseAutoPlaying && !isCaseHoverPaused) {
+        caseTimer = setInterval(nextCase, 5000);
+      }
+    }
+
+    caseNextBtn.addEventListener('click', () => { nextCase(); restartCaseTimer(); });
+    casePrevBtn.addEventListener('click', () => { prevCase(); restartCaseTimer(); });
+    caseToggleAutoBtn.addEventListener('click', () => setCaseAuto(!isCaseAutoPlaying));
+    caseCarousel.addEventListener('mouseenter', () => { isCaseHoverPaused = true; restartCaseTimer(); });
+    caseCarousel.addEventListener('mouseleave', () => { isCaseHoverPaused = false; restartCaseTimer(); });
+    caseCarousel.addEventListener('focusin', () => { isCaseHoverPaused = true; restartCaseTimer(); });
+    caseCarousel.addEventListener('focusout', () => { isCaseHoverPaused = false; restartCaseTimer(); });
+
+    // Touch swipe on mobile
+    let touchStartX = 0;
+    caseCarousel.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      isCaseHoverPaused = true;
+      restartCaseTimer();
+    }, { passive: true });
+    caseCarousel.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        if (dx < 0) nextCase(); else prevCase();
+      }
+      isCaseHoverPaused = false;
+      restartCaseTimer();
+    }, { passive: true });
+
+    // Keyboard arrow support
+    caseCarousel.querySelector('.case-viewport').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { nextCase(); restartCaseTimer(); }
+      if (e.key === 'ArrowLeft') { prevCase(); restartCaseTimer(); }
+    });
+
+    window.addEventListener('resize', () => applyCaseOffset(false));
+    renderCaseSlides();
+    applyCaseOffset(false);
+    setCaseAuto(isCaseAutoPlaying);
 
     // --- 5. AI-Enabled PM Workflows ---
     const aiWorkflows = [
@@ -1810,6 +2009,17 @@
       }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
       sections.forEach(s => obs.observe(s));
     }
+
+    // --- Floating Back-to-Top Button ---
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 600;
+      backToTopBtn.classList.toggle('opacity-0', !show);
+      backToTopBtn.classList.toggle('pointer-events-none', !show);
+    }, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   </script>
 </body>
 </html>
