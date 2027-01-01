@@ -28,6 +28,7 @@ const STATIC_ASSETS = new Set([
   'og-image.jpg',
   'robots.txt',
   'sitemap.xml',
+  'google6974f17678603c7a.html',
   'Amit_Bijender_PMO_Case_Studies.pdf'
 ]);
 
